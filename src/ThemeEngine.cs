@@ -131,7 +131,7 @@ namespace PsUi
             Application app = Application.Current;
             if (app == null) { return false; }
             if (app.Dispatcher == null) { return false; }
-            // Dead/stale Dispatcher is a seperate case (handled by the shutdown branch), not "orphaned"
+            // Dead/stale Dispatcher is a separate case (handled by the shutdown branch), not "orphaned"
             if (app.Dispatcher.HasShutdownStarted || !app.Dispatcher.Thread.IsAlive) { return false; }
             // Same thread = healthy inline case
             if (app.Dispatcher.Thread == Thread.CurrentThread) { return false; }
